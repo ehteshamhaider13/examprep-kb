@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ResourceFactory.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ExamPrep Collaborative Knowledge Base</a> &gt; <a href="index.source.html" class="el_package">com.examprep.patterns</a> &gt; <span class="el_source">ResourceFactory.java</span></div><h1>ResourceFactory.java</h1><pre class="source lang-java linenums">package com.examprep.patterns;
+
+import com.examprep.exception.ResourceValidationException;
+import com.examprep.model.Enums.RenderMode;
+import com.examprep.model.Enums.ResourceCategory;
+import com.examprep.model.Resource;
+import com.examprep.model.Subject;
+import com.examprep.model.User;
+import java.nio.charset.StandardCharsets;
+
+/**
+ * Creational Factory pattern for constructing validated Resource instances.
+ */
+public final class ResourceFactory {
+
+    private static final long MAX_BYTES = 26_214_400L; // 25 MiB
+
+    private ResourceFactory() {
+    }
+
+    /**
+     * Validates inputs and constructs a new pending Resource.
+     */
+    public static Resource createResource(String title, String description, ResourceCategory category,
+                                          RenderMode language, Subject subject, String cloId,
+                                          User uploader, String originalName, String contentBody)
+            throws ResourceValidationException {
+<span class="pc bpc" id="L28" title="2 of 4 branches missed.">        if (uploader == null || uploader.isSuspended()) {</span>
+<span class="nc" id="L29">            throw new ResourceValidationException(&quot;Active uploader account is required.&quot;);</span>
+        }
+<span class="pc bpc" id="L31" title="1 of 4 branches missed.">        if (title == null || title.trim().length() &lt; 3) {</span>
+<span class="fc" id="L32">            throw new ResourceValidationException(&quot;Title must be at least 3 characters long.&quot;);</span>
+        }
+<span class="pc bpc" id="L34" title="3 of 6 branches missed.">        if (subject == null || cloId == null || !subject.containsCLO(cloId)) {</span>
+<span class="nc" id="L35">            throw new ResourceValidationException(&quot;Resource must be tagged with a valid Subject and CLO.&quot;);</span>
+        }
+<span class="pc bpc" id="L37" title="1 of 2 branches missed.">        String safeBody = contentBody != null ? contentBody : &quot;&quot;;</span>
+<span class="fc" id="L38">        long sizeBytes = safeBody.getBytes(StandardCharsets.UTF_8).length;</span>
+<span class="pc bpc" id="L39" title="2 of 4 branches missed.">        if (sizeBytes == 0 || sizeBytes &gt; MAX_BYTES) {</span>
+<span class="nc" id="L40">            throw new ResourceValidationException(&quot;Content size must be between 1 byte and 25 MiB.&quot;);</span>
+        }
+<span class="fc" id="L42">        return new Resource(title, description, category, language, subject.getId(),</span>
+<span class="fc" id="L43">                cloId, uploader.getId(), originalName, safeBody, sizeBytes);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Subject.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">ExamPrep Collaborative Knowledge Base</a> &gt; <a href="index.source.html" class="el_package">com.examprep.model</a> &gt; <span class="el_source">Subject.java</span></div><h1>Subject.java</h1><pre class="source lang-java linenums">package com.examprep.model;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * Academic course subject containing composed CLO entities.
+ */
+public final class Subject {
+    private final String id;
+    private final String code;
+    private String name;
+    private final List&lt;CLO&gt; clos;
+
+<span class="fc" id="L17">    public Subject(String code, String name) {</span>
+<span class="pc bpc" id="L18" title="4 of 8 branches missed.">        if (code == null || code.isBlank() || name == null || name.isBlank()) {</span>
+<span class="nc" id="L19">            throw new IllegalArgumentException(&quot;Subject code and name are required.&quot;);</span>
+        }
+<span class="fc" id="L21">        this.id = UUID.randomUUID().toString();</span>
+<span class="fc" id="L22">        this.code = code.trim().toUpperCase();</span>
+<span class="fc" id="L23">        this.name = name.trim();</span>
+<span class="fc" id="L24">        this.clos = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L25">    }</span>
+
+    public Subject addCLO(CLO clo) {
+<span class="pc bpc" id="L28" title="2 of 4 branches missed.">        if (clo != null &amp;&amp; !containsCLO(clo.getId())) {</span>
+<span class="fc" id="L29">            clos.add(clo);</span>
+        }
+<span class="fc" id="L31">        return this;</span>
+    }
+
+    public Subject updateCLO(CLO updated) {
+<span class="nc bnc" id="L35" title="All 2 branches missed.">        for (CLO existing : clos) {</span>
+<span class="nc bnc" id="L36" title="All 2 branches missed.">            if (existing.getId().equals(updated.getId())) {</span>
+<span class="nc" id="L37">                existing.update(updated.getCode(), updated.getDescription());</span>
+<span class="nc" id="L38">                break;</span>
+            }
+<span class="nc" id="L40">        }</span>
+<span class="nc" id="L41">        return this;</span>
+    }
+
+    public boolean containsCLO(String cloId) {
+<span class="fc" id="L45">        return clos.stream().anyMatch(c -&gt; c.getId().equals(cloId));</span>
+    }
+
+<span class="fc" id="L48">    public String getId() { return id; }</span>
+<span class="nc" id="L49">    public String getCode() { return code; }</span>
+<span class="nc" id="L50">    public String getName() { return name; }</span>
+<span class="nc" id="L51">    public void setName(String name) { this.name = name; }</span>
+<span class="fc" id="L52">    public List&lt;CLO&gt; getClos() { return Collections.unmodifiableList(clos); }</span>
+
+    @Override
+    public String toString() {
+<span class="nc" id="L56">        return code + &quot; - &quot; + name;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

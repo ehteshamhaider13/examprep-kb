@@ -1,0 +1,126 @@
+{
+  "users": [
+    {
+      "id": "523f82fc-1b3e-4d83-a2d4-e163348f06e4",
+      "name": "Dr. Itrat Fatima",
+      "email": "admin@au.edu.pk",
+      "passwordHash": "6G94qKPK8LYNjnTllCqm2G3BUM08AzOK7yW30tfjrMc\u003d",
+      "role": "ADMIN",
+      "suspended": false,
+      "emailVerified": true,
+      "sessionVersion": 1,
+      "createdAt": "2026-12-10T20:19:47.546334500Z"
+    },
+    {
+      "id": "f10d4fea-f001-44eb-881d-5daee268dc75",
+      "name": "Syed Ehtesham Haider",
+      "email": "242203@students.au.edu.pk",
+      "passwordHash": "sqH0/QpGBgazTIkT4pgdrI0uKD13irpYbEFu4mKb+lQ\u003d",
+      "role": "CONTRIBUTOR",
+      "suspended": false,
+      "emailVerified": true,
+      "sessionVersion": 1,
+      "createdAt": "2026-12-10T20:19:47.550335500Z"
+    },
+    {
+      "id": "b7ad8244-1db9-424b-871a-6910b2f01643",
+      "name": "Shakiba Arshad",
+      "email": "242215@students.au.edu.pk",
+      "passwordHash": "sqH0/QpGBgazTIkT4pgdrI0uKD13irpYbEFu4mKb+lQ\u003d",
+      "role": "VIEWER",
+      "suspended": false,
+      "emailVerified": true,
+      "sessionVersion": 1,
+      "createdAt": "2026-12-10T20:19:47.551334500Z"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "7ba761c9-889f-4517-b344-e6b53fa529be",
+      "code": "SE-321",
+      "name": "Software Construction \u0026 Development",
+      "clos": [
+        {
+          "id": "f434af34-fd66-48e5-aff2-3c9c871b4806",
+          "code": "CLO-1",
+          "description": "Apply SOLID principles and GoF design patterns in Java"
+        },
+        {
+          "id": "2f6d072c-6d71-400a-a6cd-2f3e91007051",
+          "code": "CLO-2",
+          "description": "Implement unit testing, refactoring, and CI/CD pipelines"
+        }
+      ]
+    },
+    {
+      "id": "3aaced0a-401e-439b-a529-a40cb2e93fc3",
+      "code": "CS-214",
+      "name": "Data Structures \u0026 Algorithms",
+      "clos": [
+        {
+          "id": "5cb6ae19-a9aa-4721-8ef8-edea4c399599",
+          "code": "CLO-1",
+          "description": "Analyze asymptotic complexity and implement trees/graphs"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "0a651252-4a05-4f41-99b6-ad2df04cdc1c",
+      "title": "GoF Design Patterns Cheat Sheet",
+      "description": "Complete summary of Creational, Structural, and Behavioral patterns for SE-321.",
+      "category": "CODE",
+      "language": "CPP",
+      "subjectId": "7ba761c9-889f-4517-b344-e6b53fa529be",
+      "cloId": "f434af34-fd66-48e5-aff2-3c9c871b4806",
+      "uploaderId": "f10d4fea-f001-44eb-881d-5daee268dc75",
+      "originalName": "gof_patterns.java",
+      "contentBody": "public class Singleton {\n    private static volatile Singleton instance;\n    private Singleton() {}\n    public static Singleton getInstance() {\n        if (instance \u003d\u003d null) { instance \u003d new Singleton(); }\n        return instance;\n    }\n}",
+      "sizeBytes": 238,
+      "status": "APPROVED",
+      "recommended": true,
+      "rejectionReason": "",
+      "reviewedById": "523f82fc-1b3e-4d83-a2d4-e163348f06e4",
+      "reviewedAt": "2026-12-10T20:19:47.558330600Z",
+      "createdAt": "2026-12-10T20:19:47.557329400Z"
+    },
+    {
+      "id": "86389a1e-bbea-41e7-9719-95e487a07ec9",
+      "title": "Unit Testing \u0026 JaCoCo Notes",
+      "description": "Prepared notes covering black-box and white-box testing.",
+      "category": "NOTES",
+      "language": "PLAIN",
+      "subjectId": "7ba761c9-889f-4517-b344-e6b53fa529be",
+      "cloId": "2f6d072c-6d71-400a-a6cd-2f3e91007051",
+      "uploaderId": "f10d4fea-f001-44eb-881d-5daee268dc75",
+      "originalName": "testing_notes.txt",
+      "contentBody": "Week 8 Lecture Notes: JUnit 4 assertions, boundary value analysis, and JaCoCo.",
+      "sizeBytes": 78,
+      "status": "PENDING",
+      "recommended": false,
+      "rejectionReason": "",
+      "createdAt": "2026-12-10T20:19:47.558330600Z"
+    }
+  ],
+  "ratings": [
+    {
+      "id": "f48892a8-969a-414c-bf74-45a18bd0e2a3",
+      "resourceId": "0a651252-4a05-4f41-99b6-ad2df04cdc1c",
+      "userId": "b7ad8244-1db9-424b-871a-6910b2f01643",
+      "stars": 5,
+      "updatedAt": "2026-12-10T20:19:47.558330600Z"
+    }
+  ],
+  "feedbacks": [],
+  "notifications": [
+    {
+      "id": "d0b166ac-6849-4859-9a05-8a25d684a3dd",
+      "userId": "f10d4fea-f001-44eb-881d-5daee268dc75",
+      "resourceId": "0a651252-4a05-4f41-99b6-ad2df04cdc1c",
+      "message": "Your resource \u0027GoF Design Patterns Cheat Sheet\u0027 was approved!",
+      "read": false,
+      "createdAt": "2026-12-10T20:19:47.559528900Z"
+    }
+  ]
+}
